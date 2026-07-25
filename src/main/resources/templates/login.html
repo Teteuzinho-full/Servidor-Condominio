@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Condomínio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="login-box">
+        <h1>Portal do Condomínio</h1>
+        <form th:action="@{/login}" method="post">
+            <label for="username">Usuário</label>
+            <input type="text" id="username" name="username" required autofocus>
+
+            <label for="password">Senha</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Entrar</button>
+        </form>
+        <p class="erro" th:if="${param.error}">Usuário ou senha inválidos.</p>
+        <p class="info" th:if="${param.logout}">Você saiu do sistema.</p>
+        <p class="info" th:if="${param.cadastroConcluido}">Conta criada com sucesso! Faça login abaixo.</p>
+    </div>
+</body>
+</html>

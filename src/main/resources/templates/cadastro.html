@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Criar Conta - Condomínio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="login-box">
+        <h1>Criar sua conta</h1>
+        <p style="text-align:center; font-size:13px; color:#555;" th:text="${email}"></p>
+        <form th:action="@{/cadastro}" method="post">
+            <input type="hidden" name="token" th:value="${token}">
+
+            <label for="username">Escolha um usuário</label>
+            <input type="text" id="username" name="username" required autofocus>
+
+            <label for="senha">Escolha uma senha</label>
+            <input type="password" id="senha" name="senha" required minlength="6">
+
+            <button type="submit">Criar conta</button>
+        </form>
+    </div>
+</body>
+</html>

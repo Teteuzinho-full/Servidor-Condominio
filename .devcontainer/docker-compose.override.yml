@@ -1,0 +1,14 @@
+version: "3.8"
+
+# Este arquivo é usado apenas pelo GitHub Codespaces/Dev Containers.
+# Ele faz o serviço "app" usar a etapa de build (que tem Maven instalado)
+# e manter o container vivo para desenvolvimento interativo, em vez de
+# rodar o jar final direto (isso é feito manualmente com mvn spring-boot:run).
+services:
+  app:
+    build:
+      context: ..
+      target: build
+    command: sleep infinity
+    volumes:
+      - ../..:/workspaces:cached

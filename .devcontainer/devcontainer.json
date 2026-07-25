@@ -1,0 +1,24 @@
+{
+  "name": "servidor-condominio",
+  "dockerComposeFile": [
+    "../docker-compose.yml",
+    "docker-compose.override.yml"
+  ],
+  "service": "app",
+  "runServices": ["db"],
+  "workspaceFolder": "/workspaces/servidor-condominio",
+  "shutdownAction": "stopCompose",
+  "forwardPorts": [8080, 5432],
+  "portsAttributes": {
+    "8080": {
+      "label": "Aplicação Web",
+      "onAutoForward": "openBrowser",
+      "visibility": "public"
+    },
+    "5432": {
+      "label": "PostgreSQL",
+      "visibility": "private"
+    }
+  },
+  "postCreateCommand": "echo 'Ambiente pronto. Rode: mvn spring-boot:run'"
+}

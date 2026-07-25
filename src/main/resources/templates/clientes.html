@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes - Condomínio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="topbar">
+        <span><a href="/home" style="color:#93c5fd;">&larr; Voltar</a></span>
+    </div>
+
+    <div class="container" style="max-width:900px;">
+        <h1>Clientes</h1>
+
+        <table>
+            <thead>
+                <tr><th>Nome</th><th>Empresa</th><th>E-mail</th><th>Telefone</th><th></th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="c : ${clientes}">
+                    <td th:text="${c.nome}"></td>
+                    <td th:text="${c.empresa}"></td>
+                    <td th:text="${c.email}"></td>
+                    <td th:text="${c.telefone}"></td>
+                    <td>
+                        <form th:action="@{'/admin/clientes/' + ${c.id} + '/excluir'}" method="post" style="display:inline;">
+                            <button type="submit" class="link-btn" style="color:#c0392b;" onclick="return confirm('Remover este cliente?');">Remover</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Adicionar cliente</h2>
+        <form th:action="@{/admin/clientes}" method="post" class="form-inline">
+            <input type="text" name="nome" placeholder="Nome" required>
+            <input type="text" name="empresa" placeholder="Empresa (opcional)">
+            <input type="email" name="email" placeholder="E-mail (opcional)">
+            <input type="text" name="telefone" placeholder="Telefone (opcional)">
+            <button type="submit">Adicionar</button>
+        </form>
+    </div>
+</body>
+</html>

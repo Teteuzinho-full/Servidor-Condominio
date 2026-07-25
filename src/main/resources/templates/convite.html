@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Convidar Morador - Condomínio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="topbar">
+        <span><a href="/home" style="color:#93c5fd;">&larr; Voltar</a></span>
+    </div>
+
+    <div class="container">
+        <h1>Convidar morador</h1>
+        <p>Envie um convite por e-mail para que o morador defina seu próprio usuário e senha.</p>
+
+        <form th:action="@{/admin/convites}" method="post" class="form-inline">
+            <input type="email" name="email" placeholder="email@gmail.com" required>
+            <button type="submit">Enviar convite</button>
+        </form>
+
+        <p class="info" th:if="${sucesso}" th:text="${sucesso}"></p>
+        <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+    </div>
+</body>
+</html>

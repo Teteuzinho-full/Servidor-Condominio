@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel - Condomínio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="topbar">
+        <span>Bem-vindo, <strong th:text="${usuario}">usuário</strong></span>
+        <span>
+            <a sec:authorize="hasRole('ADMIN')" href="/admin/convites" style="color:#93c5fd; margin-right:16px;">Convidar morador</a>
+            <a sec:authorize="hasRole('ADMIN')" href="/admin/auditoria" style="color:#93c5fd; margin-right:16px;">Auditoria</a>
+            <a sec:authorize="hasRole('ADMIN')" href="/admin/clientes" style="color:#93c5fd; margin-right:16px;">Clientes</a>
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit" class="link-btn">Sair</button>
+            </form>
+        </span>
+    </div>
+
+    <div class="container">
+        <h1>Moradores</h1>
+
+        <table>
+            <thead>
+                <tr><th>Nome</th><th>Unidade</th><th>Telefone</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="m : ${moradores}">
+                    <td th:text="${m.nome}"></td>
+                    <td th:text="${m.unidade}"></td>
+                    <td th:text="${m.telefone}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Adicionar morador</h2>
+        <form th:action="@{/moradores}" method="post" class="form-inline">
+            <input type="text" name="nome" placeholder="Nome" required>
+            <input type="text" name="unidade" placeholder="Unidade (ex: Bloco A 101)" required>
+            <input type="text" name="telefone" placeholder="Telefone" required>
+            <button type="submit">Adicionar</button>
+        </form>
+    </div>
+</body>
+</html>

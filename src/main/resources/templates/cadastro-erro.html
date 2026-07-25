@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Convite inválido - Condomínio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="login-box">
+        <h1>Não foi possível abrir este convite</h1>
+        <p class="erro" th:text="${erro}"></p>
+        <p style="text-align:center; margin-top:16px;">
+            <a href="/login" style="color:#2563eb;">Ir para o login</a>
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: condominio
+      POSTGRES_USER: condominio_user
+      POSTGRES_PASSWORD: condominio_pass
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U condominio_user -d condominio"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: condominio
+      DB_USER: condominio_user
+      DB_PASSWORD: condominio_pass
+      APP_USERNAME: Alemon
+      APP_PASSWORD: XibilauAllado
+      APP_ADMIN_EMAIL: admin@condominio.local
+      APP_URL_BASE: http://localhost:8080
+      GMAIL_USERNAME: ${GMAIL_USERNAME:-}
+      GMAIL_APP_PASSWORD: ${GMAIL_APP_PASSWORD:-}
+      SERVER_PORT: 8080
+    ports:
+      - "8080:8080"
+
+volumes:
+  db-data:
